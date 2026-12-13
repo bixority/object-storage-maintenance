@@ -1,6 +1,6 @@
 services:
   garage:
-    image: docker.io/dxflrs/garage:v2.4.1
+    image: docker.io/dxflrs/garage:v2.5.0
     command: [ "/garage", "server", "--single-node", "--default-bucket" ]
     ports:
       - "3900:3900"
