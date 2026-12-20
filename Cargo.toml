@@ -1,6 +1,6 @@
 [package]
 name = "object-storage-maintenance"
-version = "0.3.14"
+version = "0.3.15"
 rust-version = "1.100"
 edition = "2024"
 
