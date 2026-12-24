@@ -82,7 +82,7 @@ needs the right to list the bucket of `--dst`: without it, S3 does not tell whet
 ### Container
 
 ```shell
-podman run --rm --env-file .env ghcr.io/bixority/object-storage-maintenance:v0.3.16 \
+podman run --rm --env-file .env ghcr.io/bixority/object-storage-maintenance:v0.4.0 \
     archive --src s3://project/audit/ --dst s3://archive/audit/
 ```
 
