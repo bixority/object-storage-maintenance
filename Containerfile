@@ -7,7 +7,7 @@ ARG TARGETOS
 
 WORKDIR /build
 
-RUN apt update && apt install -y --no-install-recommends make curl musl-tools musl-dev
+RUN apt update && apt install -y --no-install-recommends make musl-tools musl-dev
 
 COPY ./ /build/
 

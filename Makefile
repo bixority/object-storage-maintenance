@@ -8,7 +8,7 @@ all: build
 # Build the static binary
 build:
 	rustup target add $(RUST_TARGETARCH)-unknown-linux-musl
-	RUSTFLAGS='-C relocation-model=static -C strip=symbols' cargo build --release --target $(RUST_TARGETARCH)-unknown-linux-musl --target-dir $(TARGET_DIR)
+	cargo build --locked --release --target $(RUST_TARGETARCH)-unknown-linux-musl --target-dir $(TARGET_DIR)
 
 # Build for release
 release: build

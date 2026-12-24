@@ -1,6 +1,6 @@
 services:
   garage:
-    image: docker.io/dxflrs/garage:v2.5.0
+    image: docker.io/dxflrs/garage:v2.6.0
     command: [ "/garage", "server", "--single-node", "--default-bucket" ]
     ports:
       - "3900:3900"
@@ -33,7 +33,7 @@ services:
       GARAGE_UI_GARAGE_ENDPOINT: "http://garage:3900"
       GARAGE_UI_GARAGE_ADMIN_ENDPOINT: "http://garage:3903"
       GARAGE_UI_GARAGE_ADMIN_TOKEN: "${GARAGE_ADMIN_TOKEN:-0123456789abcdef0123456789abcdef}"
-      GARAGE_UI_GARAGE_REGION: "${S3_REGION:-lv-riga-1}"
+      GARAGE_UI_GARAGE_REGION: "${S3_REGION:-eu-north-1}"
     healthcheck:
       test: [ "CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health" ]
       interval: 5s
@@ -59,16 +59,17 @@ services:
       S3_SECRET_ACCESS_KEY: "${S3_SECRET_ACCESS_KEY:-rootrootrootroot}"
       S3_REGION: "${S3_REGION:-eu-north-1}"
       AWS_ENDPOINT_URL_S3: "${AWS_ENDPOINT_URL_S3:-http://garage:3900}"
+      S3_ALLOW_HTTP: "true"
     command: [
       "archive",
-      "--src-bucket", "${OBJECT_STORAGE_BUCKET:-test}",
-      "--src-prefix", "${SRC_PREFIX:-audit/}",
-      "--dst-bucket", "${OBJECT_STORAGE_BUCKET:-test}",
-      "--dst-prefix", "${DST_PREFIX:-.archive/}",
+      "--src", "s3://${S3_BUCKET:-default}/${SRC_PREFIX:-audit/}",
+      "--dst", "s3://${S3_BUCKET:-default}/${DST_PREFIX:-.archive/}",
     ]
     depends_on:
       garage:
         condition: service_healthy
+    networks:
+      - common
 
 networks:
   common:

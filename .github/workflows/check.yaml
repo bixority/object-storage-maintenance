@@ -1,0 +1,42 @@
+name: Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Pull requests of Dependabot are tested by the workflow that merges them.
+  test:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    uses: ./.github/workflows/test.yaml
+
+  # Shows early what a new toolchain breaks. A release does not wait for it.
+  other-toolchains:
+    if: github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rust: beta
+            os: ubuntu-latest
+          - rust: nightly
+            os: ubuntu-latest
+          # Runners with macOS have no Docker for the test against Garage.
+          - rust: stable
+            os: macos-15
+            tests: --bins --test files
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
+      - run: cargo test --locked ${{ matrix.tests }}
